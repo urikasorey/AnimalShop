@@ -1,0 +1,30 @@
+namespace AnimalShop.MVC.Models
+{
+    public class Order
+    {
+        public int Id { get; set; }
+        public int? UserId { get; set; }
+        public string CustomerName { get; set; } = string.Empty;
+        public string CustomerEmail { get; set; } = string.Empty;
+        public string CustomerPhone { get; set; } = string.Empty;
+        public string ShippingAddress { get; set; } = string.Empty;
+        public string? Notes { get; set; }
+        public decimal TotalAmount { get; set; }
+        public DateTime OrderDate { get; set; }
+        public string Status { get; set; } = "Pending";
+        public string PaymentMethod { get; set; } = "COD";
+        public bool IsPaid { get; set; }
+        public DateTime? PaidDate { get; set; }
+        public List<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
+    }
+
+    public class OrderItem
+    {
+        public int Id { get; set; }
+        public int OrderId { get; set; }
+        public int AnimalId { get; set; }
+        public string AnimalName { get; set; } = string.Empty;
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
+    }
+}
